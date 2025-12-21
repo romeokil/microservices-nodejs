@@ -47,6 +47,15 @@ services:
       - rabbitmq
     restart: always
 
+  notification-service:
+    build: ./notification-service
+    ports:
+      - 3003:3003
+    depends_on:
+      - mongo
+      - rabbitmq
+    restart: always
+
 volumes:
   mongo_data:
 
