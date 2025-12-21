@@ -20,6 +20,16 @@ services:
     depends_on:
       - mongo
     restart: always
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: "admin"
+      RABBITMQ_DEFAULT_PASS: "admin"
   user-service:
     build: ./user-service
     ports:
@@ -34,6 +44,7 @@ services:
       - 3002:3002
     depends_on:
       - mongo
+      - rabbitmq
     restart: always
 
 volumes:
