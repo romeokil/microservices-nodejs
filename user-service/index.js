@@ -59,11 +59,11 @@ app.post('/createuser', async (req, res) => {
 
 async function connectDB(){
     try{
-        await mongoose.connect("mongodb://admin:querty@localhost:27017/user-db?authSource=admin");
-        console.log("Database connected Successfully!")
+        await mongoose.connect("mongodb://admin:querty@mongo:27017/user-db?authSource=admin");
+        console.log("User Database connected Successfully!")
     }
     catch(error){
-        console.log('Error while connecting to database',error);
+        console.log('Error while connecting to User database',error);
     }
 
 }

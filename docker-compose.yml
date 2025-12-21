@@ -7,16 +7,16 @@ services:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: querty
     volumes:
-      - user_mongo_data:/data/db
+      - mongo_data:/data/db
 
   mongo-express:
     image: mongo-express
     ports:
-      - 8081:8081
+      - 8082:8081
     environment:
       ME_CONFIG_MONGODB_ADMINUSERNAME: admin
       ME_CONFIG_MONGODB_ADMINPASSWORD: querty
-      ME_CONFIG_MONGODB_URL: mongodb://admin:querty@localhost:27017/?authSource=admin
+      ME_CONFIG_MONGODB_URL: mongodb://admin:querty@mongo:27017/?authSource=admin
     depends_on:
       - mongo
     restart: always
@@ -27,8 +27,16 @@ services:
     depends_on:
       - mongo
     restart: always
+  
+  task-service:
+    build: ./task-service
+    ports:
+      - 3002:3002
+    depends_on:
+      - mongo
+    restart: always
 
 volumes:
-  user_mongo_data:
+  mongo_data:
 
 
